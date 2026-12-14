@@ -1,9 +1,11 @@
 name: Release
 
 on:
+  # 手动触发，或推送 v* 标签时发布；不再对每次 master 推送自动发版
+  workflow_dispatch:
   push:
-    branches:
-      - master
+    tags:
+      - 'v*'
 
 permissions:
   contents: write
